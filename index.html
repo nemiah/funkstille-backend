@@ -1,70 +1,71 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Funkstille — selbst gehostete Elternkontrolle für Android</title>
-<meta name="description" content="Bildschirmzeit, Musik-Budget, Zeitfenster und App-Schutz fürs Kinderhandy — auf deinem eigenen Server. Kein Google, keine Cloud, kein Abo, keine Werbung. Open Source (MIT).">
-<meta property="og:title" content="Funkstille — selbst gehostete Elternkontrolle">
-<meta property="og:description" content="Bildschirmzeit, App-Regeln und mediale Ruhe — dein Server, deine Daten, kein Google, kein Abo, keine Werbung.">
+<title>Funkstille — self-hosted parental controls for Android</title>
+<meta name="description" content="Screen time, music budgets, time windows and app protection for your kid's phone — on your own server. No Google, no cloud, no subscription, no ads. Open source (MIT).">
+<meta property="og:title" content="Funkstille — self-hosted parental controls for Android">
+<meta property="og:description" content="Screen time, app rules and media quiet time — your server, your data. No Google, no cloud, no ads.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://funkstille.app">
+<meta property="og:url" content="https://funkstille.app/">
 <link rel="canonical" href="https://funkstille.app/">
-<link rel="alternate" hreflang="de" href="https://funkstille.app/">
-<link rel="alternate" hreflang="en" href="https://funkstille.app/en/">
-<link rel="alternate" hreflang="x-default" href="https://funkstille.app/en/">
+<link rel="alternate" hreflang="de" href="https://funkstille.app/de/">
+<link rel="alternate" hreflang="en" href="https://funkstille.app/">
+<link rel="alternate" hreflang="x-default" href="https://funkstille.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230F261B'/%3E%3Cpath d='M36,47 h6 l10,-9 v32 l-10,-9 h-6 z' fill='%23FFFFFF'/%3E%3Cpath d='M58,48 a9,9 0 0 1 0,12 M64,41 a16,16 0 0 1 0,26' stroke='%23FFFFFF' stroke-opacity='.55' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M54,68 L74,42' stroke='%234ADE80' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<div class="wrap langbar"><a class="lang" href="/en/" hreflang="en">English</a></div>
+<div class="wrap langbar"><a class="lang" href="/de/" hreflang="de">Deutsch</a></div>
 
 <header>
   <div class="wrap">
-    <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funkstille Logo">
+    <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funkstille logo">
       <path d="M36,47 h6 l10,-9 v32 l-10,-9 h-6 z" fill="#FFFFFF"/>
       <path d="M58,48 a9,9 0 0 1 0,12" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>
       <path d="M64,41 a16,16 0 0 1 0,26" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>
       <path d="M54,68 L74,42" stroke="#4ADE80" stroke-width="5.5" stroke-linecap="round" fill="none"/>
     </svg>
     <h1>Funkstille</h1>
-    <div class="tagline">„Wenn's zählt, ist es still."</div>
+    <div class="tagline">"When it counts, it goes quiet."</div>
     <p class="sub">
-      Selbst gehostete Elternkontrolle für Android. Bildschirmzeit, App-Regeln und
-      mediale Ruhe — <b>dein Server, deine Daten</b>. Kein Google, keine Cloud,
-      kein Abo — und keine Werbung.
+      Self-hosted parental controls for Android. Screen time, app rules and
+      media quiet time — <b>your server, your data</b>. No Google, no cloud,
+      no subscription — and no ads.
     </p>
     <div class="btnrow">
-      <a class="btn btn-primary" href="#agent-setup">Mit dem Agenten einrichten</a>
-      <a class="btn btn-ghost" href="https://github.com/nemiah/funkstille-backend">Auf GitHub ansehen →</a>
+      <a class="btn btn-primary" href="#agent-setup">Set up with your agent</a>
+      <a class="btn btn-ghost" href="https://github.com/nemiah/funkstille-backend">View on GitHub →</a>
     </div>
+    <p class="uilang">ℹ️ Fully bilingual: the kid app and the parent console speak English &amp; German (app language is a per-app setting; the console has a DE/EN toggle).</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <h2>Warum Funkstille?</h2>
-    <p class="lead">Elternkontrolle heißt meist: ein Konto bei irgendwo, Telemetrie nach irgendwohin,
-    Abo irgendwann. Funkstille dreht das um — drei Komponenten, ein Backend, null Drittanbieter.</p>
+    <h2>Why Funkstille?</h2>
+    <p class="lead">Parental control usually means: an account somewhere, telemetry going somewhere,
+    a subscription eventually. Funkstille flips that — three components, one backend, zero third parties.</p>
     <div class="grid">
       <div class="card">
         <div class="ico">🖥️</div>
-        <h3>Dein Server, deine Daten</h3>
-        <p>Alles läuft in deinem Docker auf deinem VPS: PocketBase + SQLite. Standorte,
-        Nutzungsdaten, Ereignisse — nichts verlässt deine Infrastruktur.</p>
+        <h3>Your server, your data</h3>
+        <p>Everything runs in your Docker on your VPS: PocketBase + SQLite. Locations,
+        usage data, events — nothing leaves your infrastructure.</p>
       </div>
       <div class="card">
         <div class="ico">🚫</div>
-        <h3>Kein Google im Spiel</h3>
-        <p>Die Kid-App braucht weder Play Services noch Firebase. Vordergrund-Erkennung,
-        Media-Steuerung, Standort — alles über Plattform-APIs. Auch für Geräte ohne Google-Konto.</p>
+        <h3>No Google involved</h3>
+        <p>The kid app needs neither Play Services nor Firebase. Foreground detection,
+        media control, location — all platform APIs. Works on devices without a Google account, too.</p>
       </div>
       <div class="card">
         <div class="ico">👀</div>
-        <h3>Nichts passiert heimlich</h3>
-        <p>Das Kind sieht immer den Grund auf dem Block-Bildschirm. Und du siehst alles im
-        Ereignis-Feed: jede Blockierung, jeder PIN-Versuch, jeder Deaktivierungsversuch.</p>
+        <h3>Nothing happens in secret</h3>
+        <p>The child always sees the reason on the block screen. And you see everything in
+        the event feed: every block, every PIN attempt, every tampering attempt.</p>
       </div>
     </div>
   </div>
@@ -72,130 +73,130 @@
 
 <section>
   <div class="wrap">
-    <h2>Funktionen</h2>
-    <p class="lead">Gebaut für den echten Alltag — und gegen die Trickkiste cleverer Kinder.</p>
+    <h2>Features</h2>
+    <p class="lead">Built for real family life — and against a clever kid's bag of tricks.</p>
     <div class="grid">
-      <div class="card"><div class="ico">⏳</div><h3>Bildschirm- &amp; Musik-Budget</h3>
-        <p>Tägliche Minuten, getrennt für App-Zeit und Audio-Wiedergabe. Reset um Mitternacht.</p></div>
-      <div class="card"><div class="ico">🌙</div><h3>Zeitfenster</h3>
-        <p>z.&nbsp;B. 21:00–07:00, mit Wochentagen. Musik darf optional weiterlaufen, wenn's nur um den Bildschirm geht.</p></div>
-      <div class="card"><div class="ico">⏱️</div><h3>Bonus-Minuten</h3>
-        <p>+5 / +10 / +15 / +30 sofort wirksam — und genauso schnell wieder entzogen.</p></div>
-      <div class="card"><div class="ico">📵</div><h3>Block-Overlay, das still macht</h3>
-        <p>Gesperrte Apps werden überall pausiert: Vordergrund, Hintergrund <i>und Bild-in-Bild</i> — innerhalb von 2 Sekunden. Auch wenn die Play-Taste der Benachrichtigung gedrückt wird.</p></div>
-      <div class="card"><div class="ico">🔢</div><h3>Eltern-PIN mit Eskalation</h3>
-        <p>Falsche Versuche: 5 s, 10 s, 20 s … bis 15 Minuten Sperre. Jeder Versuch landet protokolliert im Feed.</p></div>
-      <div class="card"><div class="ico">🛡️</div><h3>Deinstallationsschutz</h3>
-        <p>Zwei unabhängige Device-Admins, sofort wirksame PIN-Mauern vor Einstellungen &amp; Deinstallieren —
-        und jeder Deaktivierungsversuch landet im Ereignis-Feed.</p></div>
-      <div class="card"><div class="ico">🔔</div><h3>Klingel-Funktion</h3>
-        <p>Handy finden über den Alarm-Stream — funktioniert auch bei lautlosem Modus, 30 Sekunden.</p></div>
-      <div class="card"><div class="ico">🗺️</div><h3>Standort auf Abruf</h3>
-        <p>Nur wenn du fragst — eine Position mit Genauigkeitsangabe auf der Karte. Kein kontinuierliches Tracking im Hintergrund.</p></div>
+      <div class="card"><div class="ico">⏳</div><h3>Screen &amp; music budgets</h3>
+        <p>Daily minutes, split between app time and audio playback. Resets at midnight.</p></div>
+      <div class="card"><div class="ico">🌙</div><h3>Time windows</h3>
+        <p>e.g. 21:00–07:00, with weekdays. Music may optionally keep playing when it's only about the screen.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Bonus minutes</h3>
+        <p>+5 / +10 / +15 / +30 take effect immediately — and can be revoked just as fast.</p></div>
+      <div class="card"><div class="ico">📵</div><h3>A block overlay that actually silences</h3>
+        <p>Blocked apps get paused everywhere: foreground, background <i>and picture-in-picture</i> — within 2 seconds. Even when the notification's play button is pressed.</p></div>
+      <div class="card"><div class="ico">🔢</div><h3>Parent PIN with escalation</h3>
+        <p>Wrong attempts: 5 s, 10 s, 20 s … up to 15 minutes of lockout. Every attempt is logged to the feed.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Uninstall protection</h3>
+        <p>Two independent device admins, instantly-appearing PIN walls in front of Settings &amp; uninstall —
+        and every deactivation attempt is logged to your event feed.</p></div>
+      <div class="card"><div class="ico">🔔</div><h3>Find my phone</h3>
+        <p>Rings via the alarm stream — works even in silent mode, for 30 seconds.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Location on demand</h3>
+        <p>Only when you ask — a single position with accuracy, shown on the map. No continuous background tracking.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Architektur</h2>
-    <p class="lead">Drei Komponenten, ein Backend, alle Kommunikation über deine eigene Domain.</p>
+    <h2>Architecture</h2>
+    <p class="lead">Three components, one backend, all communication over your own domain.</p>
     <div class="arch">
-      <div class="node"><b>📱 Kid-App</b><span>Kotlin · OkHttp · Accessibility<br>Noch nicht mal Play Store nötig</span></div>
+      <div class="node"><b>📱 Kid app</b><span>Kotlin · OkHttp · Accessibility<br>Doesn't even need the Play Store</span></div>
       <div class="arrow">⇄</div>
-      <div class="node hub"><b>🖥️ Dein Server</b><span>PocketBase · SQLite · SSE<br>Docker Compose + Caddy</span></div>
+      <div class="node hub"><b>🖥️ Your server</b><span>PocketBase · SQLite · SSE<br>Docker Compose + Caddy</span></div>
       <div class="arrow">⇄</div>
-      <div class="node"><b>💻 Elternkonsole</b><span>Svelte 5 · same-origin<br>Browser, kein App-Store</span></div>
+      <div class="node"><b>💻 Parent console</b><span>Svelte 5 · same-origin<br>Browser, no app store</span></div>
     </div>
-    <p class="archnote">Realtime in beide Richtungen: Richtlinien, Freigaben und Befehle landen in Sekunden auf dem Gerät.</p>
+    <p class="archnote">Realtime in both directions: policies, grants and commands land on the device within seconds.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Wie Funkstille finanziert wird: gar nicht.</h2>
-    <p class="lead">Es gibt keinen Premium-Tarif, keinen Werbebanner und keinen Datenhändler
-    im Hintergrund — nur Software, die genau das tut, was sie verspricht.</p>
+    <h2>How Funkstille is funded: it isn't.</h2>
+    <p class="lead">There's no premium tier, no ad banner and no data broker in the
+    background — just software that does exactly what it says.</p>
     <div class="grid">
-      <div class="card"><div class="ico">📢</div><h3>Keine Werbung</h3>
-        <p>Nirgends im Produkt: keine Banner, keine gesponserten Apps, kein „Kauf Pro“.
-        Die Konsole zeigt nur das, was deine Familie betrifft — nichts sonst will deine Aufmerksamkeit.</p></div>
-      <div class="card"><div class="ico">👩‍💻</div><h3>Entwickelt von Mutter &amp; Profi</h3>
-        <p>Eine professionelle Softwareentwicklerin, die selbst Mutter ist, hat Funkstille
-        zuerst für die eigene Familie gebaut — und dann für alle geöffnet:
-        100&nbsp;% Open Source, MIT-Lizenz.</p></div>
+      <div class="card"><div class="ico">📢</div><h3>No ads</h3>
+        <p>Nothing in the product: no banners, no sponsored apps, no "buy Pro".
+        The console shows only what concerns your family — nothing else wants your attention.</p></div>
+      <div class="card"><div class="ico">👩‍💻</div><h3>Built by a professional developer — and a mom</h3>
+        <p>A professional software developer who is a mother herself built Funkstille
+        for her own family first, then opened it up for everyone:
+        100&nbsp;% open source, MIT license.</p></div>
     </div>
   </div>
 </section>
 
 <section id="agent-setup">
   <div class="wrap">
-    <h2>Von einem KI-Agenten einrichten lassen</h2>
-    <p class="lead">Keine Lust auf Handarbeit? Jedes Repo enthält eine
+    <h2>Let your AI agent set it up</h2>
+    <p class="lead">Don't feel like manual work? Every repo ships an
     <a class="accent" href="https://github.com/nemiah/funkstille-backend/blob/main/AGENTS.md">AGENTS.md</a>
-    — eine Anleitung, die genau für Coding-Agenten (Claude Code, Codex, OpenCode, …) geschrieben ist:
-    Architektur, Befehle, Fallstricke und die Verträge, die nicht verändert werden dürfen.
-    Punkt deinen Agenten auf die drei Repos — oder kopiere diesen Prompt:</p>
-<pre>Setze Funkstille (selbst gehostete Elternkontrolle) auf meinem Server auf.
+    — a guide written specifically for coding agents (Claude Code, Codex, OpenCode, …):
+    architecture, commands, pitfalls and the contracts that must not be changed.
+    Point your agent at the three repos — or paste this prompt:</p>
+<pre>Set up Funkstille (self-hosted parental controls) on my server.
 
-Backend:  clone https://github.com/nemiah/funkstille-backend — lies AGENTS.md und
-          deploy/README.md, trage meine Domain &lt;DOMAIN&gt; in deploy/Caddyfile ein,
-          starte docker compose up -d --build und lege den Superuser an.
-Konsole:  clone https://github.com/nemiah/funkstille-console — npm install &amp;&amp;
-          npm run build, dann dist/ nach &lt;HOST&gt;:/opt/funkstille/pb_public/ rsyncen.
-Kid-App:  clone https://github.com/nemiah/funkstille-android — funkstilleUrl in
-          local.properties setzen, ./gradlew assembleDebug, APK per adb
-          installieren und mich durch die Berechtigungen führen.
+Backend:  clone https://github.com/nemiah/funkstille-backend — read AGENTS.md and
+          deploy/README.md, put my domain &lt;DOMAIN&gt; into deploy/Caddyfile, run
+          docker compose up -d --build and create the superuser.
+Console:  clone https://github.com/nemiah/funkstille-console — npm install &amp;&amp;
+          npm run build, then rsync dist/ to &lt;HOST&gt;:/opt/funkstille/pb_public/.
+Kid app:  clone https://github.com/nemiah/funkstille-android — set funkstilleUrl in
+          local.properties, run ./gradlew assembleDebug, install the APK via adb
+          and walk me through the permissions.
 
-Frag mich nach DOMAIN und HOST, bevor du loslegst. Beginne immer mit der
-AGENTS.md des jeweiligen Repos.</pre>
+Ask me for DOMAIN and HOST before you start. Always begin with the AGENTS.md
+of the repo you're working in.</pre>
 
-    <p class="lead" style="margin-top:20px">Lieber klassisch? Der
-    <a class="accent" href="#schnellstart">manuelle Schnellstart</a> ist drei Befehle lang.</p>
+    <p class="lead" style="margin-top:20px">Prefer the classic way? The
+    <a class="accent" href="#quick-start">manual quick start</a> is three commands long.</p>
   </div>
 </section>
 
-<section id="schnellstart">
+<section id="quick-start">
   <div class="wrap">
-    <h2>Schnellstart</h2>
-    <p class="lead">Vom leeren VPS zur laufenden Kontrolle in drei Schritten. Details in den READMEs der Repos.</p>
+    <h2>Quick start</h2>
+    <p class="lead">From an empty VPS to running enforcement in three steps. Details in each repo's README.</p>
 
-    <p class="step"><b>1.</b> Backend aufsetzen (PocketBase + Caddy):</p>
+    <p class="step"><b>1.</b> Set up the backend (PocketBase + Caddy):</p>
 <pre>git clone https://github.com/nemiah/funkstille-backend.git
 cd funkstille-backend/deploy
-$EDITOR Caddyfile                # deine Domain eintragen
+$EDITOR Caddyfile                # enter your domain
 docker compose up -d --build
-docker compose exec pocketbase /pb/pocketbase superuser upsert admin@example.com '&lt;Passwort&gt;'</pre>
+docker compose exec pocketbase /pb/pocketbase superuser upsert admin@example.com '&lt;password&gt;'</pre>
 
-    <p class="step"><b>2.</b> Elternkonsole bauen und ausliefern:</p>
+    <p class="step"><b>2.</b> Build and ship the parent console:</p>
 <pre>git clone https://github.com/nemiah/funkstille-console.git
 cd funkstille-console && npm install
-npm run build                    # dist/ → auf den Server nach pb_public/
+npm run build                    # dist/ → to the server, into pb_public/
 rsync -av --delete dist/ you@your-server:/opt/funkstille/pb_public/</pre>
 
-    <p class="step"><b>3.</b> Kid-App bauen, installieren, koppeln:</p>
+    <p class="step"><b>3.</b> Build the kid app, install, pair:</p>
 <pre>git clone https://github.com/nemiah/funkstille-android.git
 cd funkstille-android
-echo "funkstilleUrl=https://deine-domain:8443" &gt;&gt; local.properties
+echo "funkstilleUrl=https://your-domain:8443" &gt;&gt; local.properties
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
 
-    <p class="lead" style="margin-top:20px">In der Konsole einen Kopplungscode erzeugen, auf dem Gerät eingeben,
-    Berechtigungen freigeben — fertig. Die komplette Anleitung:
-    <a class="accent" href="https://github.com/nemiah/funkstille-backend#readme">Backend-README</a></p>
+    <p class="lead" style="margin-top:20px">Generate a pairing code in the console, enter it on the device,
+    grant the permissions — done. The full guide:
+    <a class="accent" href="https://github.com/nemiah/funkstille-backend#readme">backend README</a></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="honesty">
-      <h3>🤝 Ehrlichkeits-Klausel</h3>
-      <p>Kein System hält einen Teenager mit physischem Zugang zu 100 % auf — <b>Funkstille behauptet das nicht.</b>
-      Die <b>Standard-Stufe</b> blockiert Deinstallation, PIN-wartet Einstellungen und Deinstaller
-      und meldet jeden Manipulationsversuch in deinen Feed.</p>
-      <p>Wer es OS-hart will (Safe Mode dicht, USB-Debugging dicht, Deinstallation unmöglich), aktiviert die
-      <b>Device-Owner-Stufe</b> — <code>dpm set-device-owner</code> nach einer einmaligen Werks-
-      zurücksetzung. Beide Stufen sind dokumentiert; die Entscheidung, wie streng es sein muss, bleibt bei euch.</p>
+      <h3>🤝 Honesty clause</h3>
+      <p>No system keeps a teenager with physical access 100 % locked down — <b>Funkstille doesn't claim to.</b>
+      The <b>standard tier</b> blocks uninstallation, PIN-walls Settings and the uninstaller,
+      and reports every tampering attempt to your feed.</p>
+      <p>If you want it OS-hard (safe mode sealed, USB debugging sealed, uninstall impossible), enable the
+      <b>device-owner tier</b> — <code>dpm set-device-owner</code> after a one-time factory reset.
+      Both tiers are documented; how strict it needs to be is your family's call.</p>
     </div>
   </div>
 </section>
@@ -207,7 +208,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
       <a href="https://github.com/nemiah/funkstille-console">funkstille-console</a>
       <a href="https://github.com/nemiah/funkstille-android">funkstille-android</a>
     </div>
-    <div>MIT License · © 2026 nemiah · gehostet auf GitHub Pages</div>
+    <div>MIT License · © 2026 nemiah · hosted on GitHub Pages</div>
   </div>
 </footer>
 
