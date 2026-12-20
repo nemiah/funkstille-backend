@@ -1,0 +1,34 @@
+services:
+  pocketbase:
+    build: .
+    container_name: funkstille
+    restart: unless-stopped
+    volumes:
+      - ./pb_data:/pb/pb_data
+      - ./pb_hooks:/pb/pb_hooks
+      - ./pb_migrations:/pb/pb_migrations
+      - ./pb_public:/pb/pb_public
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2
+    container_name: funkstille-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"       # ACME challenge
+      - "8443:8443"   # app traffic (443 is occupied on this host)
+    depends_on:
+      pocketbase:
+        condition: service_healthy
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

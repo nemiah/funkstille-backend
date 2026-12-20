@@ -1,0 +1,6 @@
+pb_data/
+pb_public/
+*.db
+*.db-journal
+AGENTS.local.md
+.env

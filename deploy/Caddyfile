@@ -1,0 +1,18 @@
+{
+	# If port 443 is already occupied on this host (e.g. by another TLS
+	# service), serve Funkstille HTTPS on 8443 instead. The TLS-ALPN
+	# challenge always probes port 443 — disable it and rely on HTTP-01
+	# via port 80. If 443 is free on your host: delete `https_port 8443`,
+	# map 443:443 in docker-compose.yml, and use plain https URLs.
+	https_port 8443
+}
+
+funkstille.example.com {
+	tls {
+		issuer acme {
+			disable_tlsalpn_challenge
+		}
+	}
+
+	reverse_proxy pocketbase:8090
+}
