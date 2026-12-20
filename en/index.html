@@ -162,6 +162,30 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
 
 <section>
   <div class="wrap">
+    <h2>Let your AI agent set it up</h2>
+    <p class="lead">Don't feel like manual work? Every repo ships an
+    <a class="accent" href="https://github.com/nemiah/funkstille-backend/blob/main/AGENTS.md">AGENTS.md</a>
+    — a guide written specifically for coding agents (Claude Code, Codex, OpenCode, …):
+    architecture, commands, pitfalls and the contracts that must not be changed.
+    Point your agent at the three repos — or paste this prompt:</p>
+<pre>Set up Funkstille (self-hosted parental controls) on my server.
+
+Backend:  clone https://github.com/nemiah/funkstille-backend — read AGENTS.md and
+          deploy/README.md, put my domain &lt;DOMAIN&gt; into deploy/Caddyfile, run
+          docker compose up -d --build and create the superuser.
+Console:  clone https://github.com/nemiah/funkstille-console — npm install &amp;&amp;
+          npm run build, then rsync dist/ to &lt;HOST&gt;:/opt/funkstille/pb_public/.
+Kid app:  clone https://github.com/nemiah/funkstille-android — set funkstilleUrl in
+          local.properties, run ./gradlew assembleDebug, install the APK via adb
+          and walk me through the permissions.
+
+Ask me for DOMAIN and HOST before you start. Always begin with the AGENTS.md
+of the repo you're working in.</pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <div class="honesty">
       <h3>🤝 Honesty clause</h3>
       <p>No system keeps a teenager with physical access 100 % locked down — <b>Funkstille doesn't claim to.</b>
