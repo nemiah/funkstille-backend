@@ -128,6 +128,30 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <h2>Von einem KI-Agenten einrichten lassen</h2>
+    <p class="lead">Keine Lust auf Handarbeit? Jedes Repo enthält eine
+    <a class="accent" href="https://github.com/nemiah/funkstille-backend/blob/main/AGENTS.md">AGENTS.md</a>
+    — eine Anleitung, die genau für Coding-Agenten (Claude Code, Codex, OpenCode, …) geschrieben ist:
+    Architektur, Befehle, Fallstricke und die Verträge, die nicht verändert werden dürfen.
+    Punkt deinen Agenten auf die drei Repos — oder kopiere diesen Prompt:</p>
+<pre>Setze Funkstille (selbst gehostete Elternkontrolle) auf meinem Server auf.
+
+Backend:  clone https://github.com/nemiah/funkstille-backend — lies AGENTS.md und
+          deploy/README.md, trage meine Domain &lt;DOMAIN&gt; in deploy/Caddyfile ein,
+          starte docker compose up -d --build und lege den Superuser an.
+Konsole:  clone https://github.com/nemiah/funkstille-console — npm install &amp;&amp;
+          npm run build, dann dist/ nach &lt;HOST&gt;:/opt/funkstille/pb_public/ rsyncen.
+Kid-App:  clone https://github.com/nemiah/funkstille-android — funkstilleUrl in
+          local.properties setzen, ./gradlew assembleDebug, APK per adb
+          installieren und mich durch die Berechtigungen führen.
+
+Frag mich nach DOMAIN und HOST, bevor du loslegst. Beginne immer mit der
+AGENTS.md des jeweiligen Repos.</pre>
+  </div>
+</section>
+
 <section id="schnellstart">
   <div class="wrap">
     <h2>Schnellstart</h2>
@@ -156,30 +180,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
     <p class="lead" style="margin-top:20px">In der Konsole einen Kopplungscode erzeugen, auf dem Gerät eingeben,
     Berechtigungen freigeben — fertig. Die komplette Anleitung:
     <a class="accent" href="https://github.com/nemiah/funkstille-backend#readme">Backend-README</a></p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Von einem KI-Agenten einrichten lassen</h2>
-    <p class="lead">Keine Lust auf Handarbeit? Jedes Repo enthält eine
-    <a class="accent" href="https://github.com/nemiah/funkstille-backend/blob/main/AGENTS.md">AGENTS.md</a>
-    — eine Anleitung, die genau für Coding-Agenten (Claude Code, Codex, OpenCode, …) geschrieben ist:
-    Architektur, Befehle, Fallstricke und die Verträge, die nicht verändert werden dürfen.
-    Punkt deinen Agenten auf die drei Repos — oder kopiere diesen Prompt:</p>
-<pre>Setze Funkstille (selbst gehostete Elternkontrolle) auf meinem Server auf.
-
-Backend:  clone https://github.com/nemiah/funkstille-backend — lies AGENTS.md und
-          deploy/README.md, trage meine Domain &lt;DOMAIN&gt; in deploy/Caddyfile ein,
-          starte docker compose up -d --build und lege den Superuser an.
-Konsole:  clone https://github.com/nemiah/funkstille-console — npm install &amp;&amp;
-          npm run build, dann dist/ nach &lt;HOST&gt;:/opt/funkstille/pb_public/ rsyncen.
-Kid-App:  clone https://github.com/nemiah/funkstille-android — funkstilleUrl in
-          local.properties setzen, ./gradlew assembleDebug, APK per adb
-          installieren und mich durch die Berechtigungen führen.
-
-Frag mich nach DOMAIN und HOST, bevor du loslegst. Beginne immer mit der
-AGENTS.md des jeweiligen Repos.</pre>
   </div>
 </section>
 
