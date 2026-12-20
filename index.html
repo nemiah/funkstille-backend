@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funkstille — selbst gehostete Elternkontrolle für Android</title>
+<meta name="description" content="Bildschirmzeit, Musik-Budget, Zeitfenster und App-Schutz fürs Kinderhandy — auf deinem eigenen Server. Kein Google, keine Cloud, kein Abo. Open Source (MIT).">
+<meta property="og:title" content="Funkstille — selbst gehostete Elternkontrolle">
+<meta property="og:description" content="Bildschirmzeit, App-Regeln und mediale Ruhe — dein Server, deine Daten, kein Google, kein Abo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funkstille.app">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230F261B'/%3E%3Cpath d='M36,47 h6 l10,-9 v32 l-10,-9 h-6 z' fill='%23FFFFFF'/%3E%3Cpath d='M58,48 a9,9 0 0 1 0,12 M64,41 a16,16 0 0 1 0,26' stroke='%23FFFFFF' stroke-opacity='.55' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M54,68 L74,42' stroke='%234ADE80' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0F261B;
+    --bg2: #0B1D14;
+    --card: rgba(255,255,255,.045);
+    --line: rgba(255,255,255,.09);
+    --text: #E8ECE9;
+    --muted: #8B93A7;
+    --accent: #4ADE80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* hero */
+  header {
+    padding: 88px 0 64px;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(74,222,128,.13), transparent 70%);
+  }
+  .logo {
+    width: 96px; height: 96px; border-radius: 22px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 40px rgba(0,0,0,.45);
+    margin-bottom: 28px;
+  }
+  h1 { font-size: clamp(40px, 7vw, 58px); letter-spacing: -.02em; font-weight: 800; }
+  .tagline {
+    color: var(--accent);
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: 600;
+    margin: 10px 0 18px;
+  }
+  .sub {
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 34px;
+    font-size: 17px;
+  }
+  .sub b { color: var(--text); font-weight: 600; }
+  .btnrow { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #08220F; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover { background: rgba(255,255,255,.05); }
+
+  /* sections */
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(24px, 4vw, 32px); letter-spacing: -.01em; margin-bottom: 8px; }
+  .lead { color: var(--muted); margin-bottom: 34px; max-width: 640px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .card .ico { font-size: 30px; margin-bottom: 12px; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 14.5px; }
+
+  /* architecture */
+  .arch {
+    display: flex; align-items: stretch; justify-content: center;
+    gap: 14px; flex-wrap: wrap; margin-top: 26px;
+  }
+  .node {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 20px 26px; text-align: center;
+    min-width: 200px;
+  }
+  .node b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .node span { color: var(--muted); font-size: 13px; }
+  .node.hub { border-color: rgba(74,222,128,.35); }
+  .arrow { align-self: center; color: var(--accent); font-size: 22px; font-weight: 700; }
+  .archnote { text-align: center; color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+  /* quickstart */
+  pre {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #C7F5D8;
+    margin: 12px 0 26px;
+  }
+  .step { margin-bottom: 8px; }
+  .step b { color: var(--accent); }
+
+  /* honesty */
+  .honesty {
+    background: linear-gradient(180deg, rgba(74,222,128,.06), rgba(74,222,128,.02));
+    border: 1px solid rgba(74,222,128,.25);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .honesty h3 { margin-bottom: 10px; }
+  .honesty p { color: var(--muted); font-size: 15px; }
+  .honesty p + p { margin-top: 10px; }
+  .honesty b { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 34px 0 48px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  footer a { color: var(--text); text-decoration: none; margin-right: 16px; }
+  footer a:hover { color: var(--accent); }
+  a.accent { color: var(--accent); text-decoration: none; }
+  a.accent:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funkstille Logo">
+      <path d="M36,47 h6 l10,-9 v32 l-10,-9 h-6 z" fill="#FFFFFF"/>
+      <path d="M58,48 a9,9 0 0 1 0,12" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M64,41 a16,16 0 0 1 0,26" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M54,68 L74,42" stroke="#4ADE80" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <h1>Funkstille</h1>
+    <div class="tagline">„Wenn's zählt, ist es still."</div>
+    <p class="sub">
+      Selbst gehostete Elternkontrolle für Android. Bildschirmzeit, App-Regeln und
+      mediale Ruhe — <b>dein Server, deine Daten</b>. Kein Google, keine Cloud, kein Abo.
+    </p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="#schnellstart">Schnellstart</a>
+      <a class="btn btn-ghost" href="https://github.com/nemiah/funkstille-backend">Auf GitHub ansehen →</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Warum Funkstille?</h2>
+    <p class="lead">Elternkontrolle heißt meist: ein Konto bei irgendwo, Telemetrie nach irgendwohin,
+    Abo irgendwann. Funkstille dreht das um — drei Komponenten, ein Backend, null Drittanbieter.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">🖥️</div>
+        <h3>Dein Server, deine Daten</h3>
+        <p>Alles läuft in deinem Docker auf deinem VPS: PocketBase + SQLite. Standorte,
+        Nutzungsdaten, Ereignisse — nichts verlässt deine Infrastruktur.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🚫</div>
+        <h3>Kein Google im Spiel</h3>
+        <p>Die Kid-App braucht weder Play Services noch Firebase. Vordergrund-Erkennung,
+        Media-Steuerung, Standort — alles über Plattform-APIs. Auch für Geräte ohne Google-Konto.</p>
+      </div>
+      <div class="card">
+        <div class="ico">👀</div>
+        <h3>Nichts passiert heimlich</h3>
+        <p>Das Kind sieht immer den Grund auf dem Block-Bildschirm. Und du siehst alles im
+        Ereignis-Feed: jede Blockierung, jeder PIN-Versuch, jeder Deaktivierungsversuch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Funktionen</h2>
+    <p class="lead">Gebaut für den echten Alltag — und gegen die Trickkiste cleverer Kinder.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">⏳</div><h3>Bildschirm- &amp; Musik-Budget</h3>
+        <p>Tägliche Minuten, getrennt für App-Zeit und Audio-Wiedergabe (MediaSession-basiert). Reset um Mitternacht.</p></div>
+      <div class="card"><div class="ico">🌙</div><h3>Zeitfenster</h3>
+        <p>z.&nbsp;B. 21:00–07:00, mit Wochentagen. Musik darf optional weiterlaufen, wenn's nur um den Bildschirm geht.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Bonus-Minuten</h3>
+        <p>+5 / +10 / +15 / +30 sofort wirksam — und genauso schnell wieder entzogen. Echtzeit via SSE.</p></div>
+      <div class="card"><div class="ico">📵</div><h3>Block-Overlay, das still macht</h3>
+        <p>Gesperrte Apps werden überall pausiert: Vordergrund, Hintergrund <i>und Bild-in-Bild</i> — innerhalb von 2 Sekunden. Auch wenn die Play-Taste der Benachrichtigung gedrückt wird.</p></div>
+      <div class="card"><div class="ico">🔢</div><h3>Eltern-PIN mit Eskalation</h3>
+        <p>Falsche Versuche: 5 s, 10 s, 20 s … bis 15 Minuten Sperre. Jeder Versuch landet protokolliert im Feed.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>Deinstallationsschutz</h3>
+        <p>Zwei unabhängige Device-Admins, PIN-Mauern vor Einstellungen &amp; Deinstallieren, Tamper-Events bei jedem Fingerversuch.</p></div>
+      <div class="card"><div class="ico">🔔</div><h3>Klingel-Funktion</h3>
+        <p>Handy finden über den Alarm-Stream — funktioniert auch bei lautlosem Modus, 30 Sekunden.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Standort auf Abruf</h3>
+        <p>Nur wenn du fragst — eine Position mit Genauigkeitsangabe auf der Karte. Kein kontinuierliches Tracking im Hintergrund.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Architektur</h2>
+    <p class="lead">Drei Komponenten, ein Backend, alle Kommunikation über deine eigene Domain.</p>
+    <div class="arch">
+      <div class="node"><b>📱 Kid-App</b><span>Kotlin · OkHttp · Accessibility<br>Noch nicht mal Play Store nötig</span></div>
+      <div class="arrow">⇄</div>
+      <div class="node hub"><b>🖥️ Dein Server</b><span>PocketBase · SQLite · SSE<br>Docker Compose + Caddy</span></div>
+      <div class="arrow">⇄</div>
+      <div class="node"><b>💻 Elternkonsole</b><span>Svelte 5 · same-origin<br>Browser, kein App-Store</span></div>
+    </div>
+    <p class="archnote">Realtime in beide Richtungen: Richtlinien, Freigaben und Befehle landen in Sekunden auf dem Gerät.</p>
+  </div>
+</section>
+
+<section id="schnellstart">
+  <div class="wrap">
+    <h2>Schnellstart</h2>
+    <p class="lead">Vom leeren VPS zur laufenden Kontrolle in drei Schritten. Details in den READMEs der Repos.</p>
+
+    <p class="step"><b>1.</b> Backend aufsetzen (PocketBase + Caddy):</p>
+<pre>git clone https://github.com/nemiah/funkstille-backend.git
+cd funkstille-backend/deploy
+$EDITOR Caddyfile                # deine Domain eintragen
+docker compose up -d --build
+docker compose exec pocketbase /pb/pocketbase superuser upsert admin@example.com '&lt;Passwort&gt;'</pre>
+
+    <p class="step"><b>2.</b> Elternkonsole bauen und ausliefern:</p>
+<pre>git clone https://github.com/nemiah/funkstille-console.git
+cd funkstille-console && npm install
+npm run build                    # dist/ → auf den Server nach pb_public/
+rsync -av --delete dist/ you@your-server:/opt/funkstille/pb_public/</pre>
+
+    <p class="step"><b>3.</b> Kid-App bauen, installieren, koppeln:</p>
+<pre>git clone https://github.com/nemiah/funkstille-android.git
+cd funkstille-android
+echo "funkstilleUrl=https://deine-domain:8443" &gt;&gt; local.properties
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk</pre>
+
+    <p class="lead" style="margin-top:20px">In der Konsole einen Kopplungscode erzeugen, auf dem Gerät eingeben,
+    Berechtigungen freigeben — fertig. Die komplette Anleitung:
+    <a class="accent" href="https://github.com/nemiah/funkstille-backend#readme">Backend-README</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="honesty">
+      <h3>🤝 Ehrlichkeits-Klausel</h3>
+      <p>Kein System hält einen Teenager mit physischem Zugang zu 100 % auf — <b>Funkstille behauptet das nicht.</b>
+      Die <b>Standard-Stufe</b> blockiert Deinstallation, PIN-wartet Einstellungen und Deinstaller
+      und meldet jeden Manipulationsversuch in deinen Feed.</p>
+      <p>Wer es OS-hart will (Safe Mode dicht, USB-Debugging dicht, Deinstallation unmöglich), aktiviert die
+      <b>Device-Owner-Stufe</b> — <code>dpm set-device-owner</code> nach einer einmaligen Werks-
+      zurücksetzung. Beide Stufen sind dokumentiert; die Entscheidung, wie streng es sein muss, bleibt bei euch.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="https://github.com/nemiah/funkstille-backend">funkstille-backend</a>
+      <a href="https://github.com/nemiah/funkstille-console">funkstille-console</a>
+      <a href="https://github.com/nemiah/funkstille-android">funkstille-android</a>
+    </div>
+    <div>MIT License · © 2026 nemiah · gehostet auf GitHub Pages</div>
+  </div>
+</footer>
+
+</body>
+</html>
