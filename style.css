@@ -38,12 +38,20 @@
     text-align: center;
     background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(74,222,128,.13), transparent 70%);
   }
-  .logo {
-    width: 96px; height: 96px; border-radius: 22px;
-    background: var(--bg2);
-    border: 1px solid var(--line);
-    box-shadow: 0 12px 40px rgba(0,0,0,.45);
-    margin-bottom: 28px;
+  /* hero: large logo left, text right */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(220px, 330px) minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+    text-align: left;
+  }
+  .hero-logo img { display: block; width: 100%; height: auto; }
+  .hero-text .btnrow { justify-content: flex-start; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+    .hero-logo img { width: 150px; margin: 0 auto; }
+    .hero-text .btnrow { justify-content: center; }
   }
   h1 { font-size: clamp(40px, 7vw, 58px); letter-spacing: -.02em; font-weight: 800; }
   .tagline {
