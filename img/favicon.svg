@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-label="Funkstille – Lotusblüte auf ruhigem Wasser">
+  <!--
+    Favicon: transparent background, glyph scaled to the max.
+    Dark UI:  light mint petals (readable on dark).
+    Light UI: petals recolor to saturated greens via prefers-color-scheme,
+              otherwise they would vanish on a white tab bar.
+    Renderers without CSS support fall back to the light variant.
+  -->
+  <style>
+    @media (prefers-color-scheme: light) {
+      .petal-c { fill: #34D399; }
+      .petal-s { fill: #10B981; }
+    }
+  </style>
   <g transform="translate(54 54) scale(1.68) translate(-54 -54.5)">
-    <path fill="#C7F5D8" d="M54 29 C48 35 44.8 41.5 44.8 46.7 C44.8 53.1 48.8 58.2 54 62 C59.2 58.2 63.2 53.1 63.2 46.7 C63.2 41.5 60 35 54 29 Z"/>
-    <path fill="#A8EAC0" d="M29.5 43.1 C35.5 42.6 40.2 44.1 43.5 47.6 C44.1 53.1 47.5 58.5 52.3 62.6 C41.7 65.3 30 55.8 29.5 43.1 Z"/>
-    <path fill="#A8EAC0" d="M78.5 43.1 C72.5 42.6 67.8 44.1 64.5 47.6 C63.9 53.1 60.5 58.5 55.7 62.6 C66.3 65.3 78 55.8 78.5 43.1 Z"/>
+    <path class="petal-c" fill="#C7F5D8" d="M54 29 C48 35 44.8 41.5 44.8 46.7 C44.8 53.1 48.8 58.2 54 62 C59.2 58.2 63.2 53.1 63.2 46.7 C63.2 41.5 60 35 54 29 Z"/>
+    <path class="petal-s" fill="#A8EAC0" d="M29.5 43.1 C35.5 42.6 40.2 44.1 43.5 47.6 C44.1 53.1 47.5 58.5 52.3 62.6 C41.7 65.3 30 55.8 29.5 43.1 Z"/>
+    <path class="petal-s" fill="#A8EAC0" d="M78.5 43.1 C72.5 42.6 67.8 44.1 64.5 47.6 C63.9 53.1 60.5 58.5 55.7 62.6 C66.3 65.3 78 55.8 78.5 43.1 Z"/>
     <path fill="#4ADE80" d="M38.2 62.2 C34.8 63.7 33.6 65.8 35 67.8 C37.4 71.2 45.4 72.8 54 72.8 C62.6 72.8 70.6 71.2 73 67.8 C74.4 65.8 73.2 63.7 69.8 62.2 C72 64.5 70.4 66.1 67.5 67.3 C63.8 68.8 59.1 69.2 54 69.2 C48.9 69.2 44.2 68.8 40.5 67.3 C37.6 66.1 36 64.5 38.2 62.2 Z"/>
     <path fill="#4ADE80" d="M35.8 60.7 C27.4 62.5 23 66.1 23.8 70 C25.1 76.1 37.5 80 54 80 C70.5 80 82.9 76.1 84.2 70 C85 66.1 80.6 62.5 72.2 60.7 C78.3 63.4 81 66.5 78.8 69.6 C75.7 73.9 65.5 76.1 54 76.1 C42.5 76.1 32.3 73.9 29.2 69.6 C27 66.5 29.7 63.4 35.8 60.7 Z"/>
   </g>
