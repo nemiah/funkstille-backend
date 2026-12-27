@@ -41,9 +41,9 @@
   /* hero: large logo left, text right */
   .hero {
     display: grid;
-    grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
     align-items: center;
-    gap: 44px;
+    gap: 32px;
     text-align: left;
   }
   .hero-logo img { display: block; width: 100%; height: auto; }
