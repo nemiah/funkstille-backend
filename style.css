@@ -17,8 +17,13 @@
   }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
-  /* language switcher */
-  .langbar { display: flex; justify-content: flex-end; padding-top: 18px; }
+  /* language switcher — pinned into the header's gradient zone */
+  .hero { position: relative; }
+  .langbar {
+    position: absolute;
+    top: -46px;
+    right: 0;
+  }
   .lang {
     display: inline-block;
     padding: 6px 16px;
