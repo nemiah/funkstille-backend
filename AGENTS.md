@@ -11,7 +11,8 @@ PocketBase backend for Funkstille, a self-hosted parental-control system:
   docker-compose (pocketbase + caddy), Caddyfile
 - `pb_hooks/funkstille.pb.js` — pairing route (`/api/funkstille/pair-code`,
   parent-auth), pairing-code generation, TTL cleanup cron, commands
-  `status` default
+  `status` default, `/api/funkstille/set-parent-pin` (writes the PIN hash
+  into ALL policies of the caller + version bump = SSE signal)
 - `pb_migrations/` — full schema, applied automatically on PocketBase start
 
 Companion repos (keep contracts in sync!):
@@ -24,7 +25,7 @@ Companion repos (keep contracts in sync!):
 |---|---|
 | `devices` | auth collection, one account per kid phone; `name`, `model`, `app_version`, `last_seen`, `protection_tier` (`standard`/`owner`), `paused_until` |
 | `policies` | `version`, `screen_minutes`, `screen_reset`, `music_minutes`, `music_reset`, `warn_at` (JSON), `bonus_cap`, `parent_pin_hash`, `app_rules` (JSON), `time_blocks` (JSON) |
-| `commands` | `type` ∈ lock/unlock/ping/sync/grant_time/pause/ring, `status` (hook defaults), device-scoped |
+| `commands` | `type` ∈ lock/unlock/ping/sync/grant_time/pause/ring/ring_stop, `status` (hook defaults), device-scoped |
 | `time_grants` | signed minutes allowed (negative = revoke), consumed by the kid app |
 | `app_usage` | counters: `used_day`, `screen_used_ms`/`screen_music`-style usage fields, `current_app` |
 | `location_updates` | on-demand pings (lat/lng/accuracy), not continuous tracking |
@@ -38,6 +39,10 @@ Companion repos (keep contracts in sync!):
    `policies.parent_pin_hash`. Verified locally by BOTH the console
    (`src/lib/util.js`, `PIN_PREFIX`) and the kid app
    (`PolicyEngine.kt`, `PIN_PREFIX`). Changing one side breaks the other.
+   The per-policy copies are pure transport for offline verification —
+   the ONLY write path is `/api/funkstille/set-parent-pin` (one PIN for
+   every device of the owner; new pairings inherit it via the clone).
+   Do not add per-device PIN writes back to the console.
 2. **Realtime subscribe protocol**: clients POST `/api/realtime` with
    `{"clientId", "subscriptions": ["<collection>/*?options=<urlencoded-filter>"]}`
    — subscriptions are an **array of topic strings**, not an object.
